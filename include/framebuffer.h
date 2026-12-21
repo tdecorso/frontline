@@ -12,5 +12,7 @@ struct framebuffer {
 };
 
 bool framebuffer_init(struct framebuffer *fb, size_t width, size_t height);
+void framebuffer_put(struct framebuffer *fb, int x, int y, uint32_t color);
 void framebuffer_fill(struct framebuffer *fb, uint32_t color);
+void framebuffer_draw_line(struct framebuffer *fb, int x1, int y1, int x2, int y2, uint32_t color);
 void framebuffer_blit_on_sdl_surface(struct framebuffer *fb, SDL_Surface *surface);

@@ -4,6 +4,7 @@
 #define SCREEN_WIDTH  800
 #define SCREEN_HEIGHT 600
 #define BG_COLOR 0xFF202020
+#define FG_COLOR 0xFF308030
 
 static struct framebuffer fb;
 
@@ -35,6 +36,9 @@ int main(void) {
         return 1;
     }
 
+    int x = SCREEN_WIDTH / 2;
+    int y = SCREEN_HEIGHT / 2;
+
     bool done = false;
     while (!done) {
         SDL_Event event;
@@ -45,6 +49,17 @@ int main(void) {
             }
         }
         framebuffer_fill(&fb, BG_COLOR);
+
+
+        framebuffer_draw_line(&fb, x - 50, y - 50, x - 50, y + 50, FG_COLOR);
+        framebuffer_draw_line(&fb, x - 50, y - 50, x + 50, y - 50, FG_COLOR);
+        framebuffer_draw_line(&fb, x - 50, y + 50, x + 50, y + 50, FG_COLOR);
+        framebuffer_draw_line(&fb, x + 50, y - 50, x + 50, y + 50, FG_COLOR);
+        framebuffer_draw_line(&fb, x + 50, y + 50, x, y, FG_COLOR);
+        framebuffer_draw_line(&fb, x - 50, y - 50, x, y, FG_COLOR);
+        framebuffer_draw_line(&fb, x - 50, y + 50, x, y, FG_COLOR);
+        framebuffer_draw_line(&fb, x + 50, y - 50, x, y, FG_COLOR);
+
         framebuffer_blit_on_sdl_surface(&fb, surface);
         SDL_UpdateWindowSurface(window);
     }
