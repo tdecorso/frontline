@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <SDL3/SDL.h>
 #include "framebuffer.h"
 
 #define SCREEN_WIDTH  800
@@ -20,7 +21,7 @@ int main(void) {
         return 1;
     }
 
-    SDL_Surface *surface = SDL_GetWindowSurface(window);
+    SDL_Surface *surface = SDL_CreateSurface(SCREEN_WIDTH, SCREEN_HEIGHT, SDL_PIXELFORMAT_ARGB8888);
     if (!surface) {
         fprintf(stderr, "Error: could not get SDL window surface.\n");
         SDL_DestroyWindow(window);
@@ -51,16 +52,13 @@ int main(void) {
         framebuffer_fill(&fb, BG_COLOR);
 
 
-        framebuffer_draw_line(&fb, x - 50, y - 50, x - 50, y + 50, FG_COLOR);
-        framebuffer_draw_line(&fb, x - 50, y - 50, x + 50, y - 50, FG_COLOR);
-        framebuffer_draw_line(&fb, x - 50, y + 50, x + 50, y + 50, FG_COLOR);
-        framebuffer_draw_line(&fb, x + 50, y - 50, x + 50, y + 50, FG_COLOR);
-        framebuffer_draw_line(&fb, x + 50, y + 50, x, y, FG_COLOR);
-        framebuffer_draw_line(&fb, x - 50, y - 50, x, y, FG_COLOR);
-        framebuffer_draw_line(&fb, x - 50, y + 50, x, y, FG_COLOR);
-        framebuffer_draw_line(&fb, x + 50, y - 50, x, y, FG_COLOR);
+        framebuffer_draw_triangle(&fb, SCREEN_WIDTH * 0.25, SCREEN_HEIGHT * 0.75,
+                                       SCREEN_WIDTH * 0.50, SCREEN_HEIGHT * 0.25,
+                                       SCREEN_WIDTH * 0.75, SCREEN_HEIGHT * 0.75,
+                                       RED, GREEN, BLUE);
 
         framebuffer_blit_on_sdl_surface(&fb, surface);
+        SDL_BlitSurface(surface, 0, SDL_GetWindowSurface(window), 0);
         SDL_UpdateWindowSurface(window);
     }
 
