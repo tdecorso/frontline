@@ -8,7 +8,7 @@ set(CMAKE_C_EXTENSIONS OFF)
 
 find_package(SDL3 REQUIRED)
 
-add_library(frontline src/framebuffer.c)
+add_library(frontline src/framebuffer.c src/pipeline.c)
 target_include_directories(frontline PUBLIC include)
 
 add_executable(demo src/main.c)

@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <SDL3/SDL.h>
 #include "framebuffer.h"
+#include "pipeline.h"
 
 #define SCREEN_WIDTH  800
 #define SCREEN_HEIGHT 600
@@ -37,8 +38,15 @@ int main(void) {
         return 1;
     }
 
-    int x = SCREEN_WIDTH / 2;
-    int y = SCREEN_HEIGHT / 2;
+    float vertices[] = {
+        -0.5f, -0.5f, 0.0f,
+         0.5f, -0.5f, 0.0f,
+         0.0f,  0.5f, 0.0f,
+    };
+
+    viewport(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT, 0, 1, &vertices[0], &vertices[1], &vertices[2]);
+    viewport(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT, 0, 1, &vertices[3], &vertices[4], &vertices[5]);
+    viewport(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT, 0, 1, &vertices[6], &vertices[7], &vertices[8]);
 
     bool done = false;
     while (!done) {
@@ -51,10 +59,9 @@ int main(void) {
         }
         framebuffer_fill(&fb, BG_COLOR);
 
-
-        framebuffer_draw_triangle(&fb, SCREEN_WIDTH * 0.25, SCREEN_HEIGHT * 0.75,
-                                       SCREEN_WIDTH * 0.50, SCREEN_HEIGHT * 0.25,
-                                       SCREEN_WIDTH * 0.75, SCREEN_HEIGHT * 0.75,
+        framebuffer_draw_triangle(&fb, vertices[0], vertices[1],
+                                       vertices[3], vertices[4],
+                                       vertices[6], vertices[7],
                                        RED, GREEN, BLUE);
 
         framebuffer_blit_on_sdl_surface(&fb, surface);
